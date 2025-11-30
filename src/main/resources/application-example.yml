@@ -1,0 +1,22 @@
+# Example configuration file for Search Service
+# Copy this file to application.yml and update with your actual values
+
+spring:
+  application:
+    name: search-service
+  
+  elasticsearch:
+    uris: http://localhost:9200  # Change if Elasticsearch is on different host/port
+    connection-timeout: 5s
+    socket-timeout: 30s
+
+server:
+  port: 8082
+
+# Logging (optional)
+logging:
+  level:
+    root: INFO
+    com.example.search_service: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.data.elasticsearch: DEBUG
