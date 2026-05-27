@@ -4,6 +4,7 @@ import com.example.search_service.document.CourseDocument;
 import com.example.search_service.repository.CourseSearchRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -52,7 +53,9 @@ public class CourseSearchService {
     }
 
     public List<CourseDocument> getAllCourses() {
-        return (List<CourseDocument>) courseSearchRepository.findAll();
+        List<CourseDocument> result = new ArrayList<>();
+        courseSearchRepository.findAll().forEach(result::add);
+        return result;
     }
     
     public void clearAllCourses() {
