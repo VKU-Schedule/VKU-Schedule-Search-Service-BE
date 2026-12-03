@@ -15,6 +15,9 @@ server:
 
 # Logging (optional)
 logging:
+  pattern:
+    # requestId = X-Request-Id do API Gateway gắn (RequestIdFilter đưa vào MDC)
+    level: "%5p [%X{requestId:-}]"
   level:
     root: INFO
     com.example.search_service: DEBUG
