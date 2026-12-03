@@ -1,30 +1,26 @@
 package com.example.search_service.document;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.elasticsearch.annotations.Document;
-import org.springframework.data.elasticsearch.annotations.Field;
-import org.springframework.data.elasticsearch.annotations.FieldType;
-import org.springframework.data.elasticsearch.annotations.Setting;
 
-@Document(indexName = "courses")
-@Setting(settingPath = "elasticsearch-settings.json")
+/**
+ * Một môn học trong index Meilisearch {@code courses}. Cũng là body request/response của API,
+ * nên giữ đúng 4 trường {@code id, courseName, subtopic, searchText}.
+ */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class CourseDocument {
-    
-    @Id
+
     private String id;
-    
-    @Field(type = FieldType.Text, analyzer = "vietnamese_analyzer", searchAnalyzer = "vietnamese_search_analyzer")
+
     private String courseName;
-    
-    @Field(type = FieldType.Text, analyzer = "vietnamese_analyzer", searchAnalyzer = "vietnamese_search_analyzer")
+
     private String subtopic;
-    
-    @Field(type = FieldType.Text, analyzer = "vietnamese_analyzer", searchAnalyzer = "vietnamese_search_analyzer")
+
+    /** courseName + subtopic + bản bỏ dấu, để tìm "lap trinh" vẫn ra "Lập trình". */
     private String searchText;
 }

@@ -47,6 +47,6 @@ public class CourseSearchController {
     @DeleteMapping("/clear")
     public ResponseEntity<String> clearAllCourses() {
         courseSearchService.clearAllCourses();
-        return ResponseEntity.ok("All courses cleared from Elasticsearch");
+        return ResponseEntity.ok("All courses cleared from Meilisearch");
     }
 }
